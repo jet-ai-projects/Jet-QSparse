@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+# golden files: recorded locally from a TensorRT-LLM checkout by tools/make_golden.py
+tests/golden/

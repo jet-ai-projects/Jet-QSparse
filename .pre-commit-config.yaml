@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Lint only: ruff reports without rewriting and there is no formatter hook, because the kernel modules and their tests
+# are kept byte-identical to the TensorRT-LLM backend (tools/sync_from_trtllm.py) and follow that tree's style. CI runs
+# these hooks on pushes to main and on pull requests (.github/workflows/precommit-check.yml).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-ast
+      - id: check-added-large-files
+        args: [--enforce-all]  # also on a clean checkout, where no file is newly added
+      - id: check-merge-conflict
+        args: [--assume-in-merge]  # also outside a merge
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check

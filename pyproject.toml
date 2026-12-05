@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jet-qsparse"
+dynamic = ["version"]
+description = "Jet-QSparse: an NVFP4 KV cache with sparse-PV decode attention (Triton and CuTe DSL kernels)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "NVIDIA Corporation" }]
+keywords = ["llm", "inference", "attention", "sparse-attention", "kv-cache", "nvfp4", "triton", "cuda"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# lower bounds = the oldest validated versions (pre-release forms so that the NGC containers' builds satisfy them)
+dependencies = ["torch>=2.14.0a0", "triton>=3.8", "numpy"]
+
+[project.optional-dependencies]
+# the tcgen05 decode kernels (SM100-family GPUs: B200, GB200, B300, GB300)
+cute = ["nvidia-cutlass-dsl>=4.8.0.dev0", "cuda-python"]
+# the FP8 prefill (and the FMHA prefill over the NVFP4 pool) through FlashInfer's trtllm-gen kernels
+fp8-prefill = ["flashinfer-python>=0.6.18"]
+test = ["pytest>=8"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2611.01022"
+Repository = "https://github.com/jet-ai-projects/Jet-QSparse"
+
+[tool.setuptools.dynamic]
+version = { attr = "jet_qsparse.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# the kernel modules and their tests are kept identical to the TensorRT-LLM backend (tools/sync_from_trtllm.py):
+# their style is that tree's
+"src/jet_qsparse/params.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/quant.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/transform.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/select.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/kernels.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/bf16_blocks.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/cute_dsl_compat.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/cute_kernel.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/cute_decode.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/prefill_fp8.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/reference.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/calibrate.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/summary.py" = ["E501", "E731", "E741", "F401", "F841"]
+"src/jet_qsparse/rank_kernels.py" = ["E501", "E731", "E741", "F401", "F841"]
+"tests/test_jqs_*.py" = ["E402", "E501", "E731", "E741", "F401", "F841"]

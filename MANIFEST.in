@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# The sdist: the package (src/, by pyproject's package discovery) plus what its README and tests use. The wheel holds
+# only src/jet_qsparse. tests/golden/ is recorded locally (tools/make_golden.py) and never shipped.
+include CITATION.cff CONTRIBUTING.md
+graft docs
+graft examples
+graft benchmarks
+graft tools
+graft tests
+prune tests/golden
+global-exclude *.py[cod]

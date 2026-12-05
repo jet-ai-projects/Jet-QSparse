@@ -1,0 +1,12 @@
+Jet-QSparse kernels
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The kernel modules in src/jet_qsparse/ are those of the Jet-QSparse sparse-attention backend for TensorRT-LLM
+(https://github.com/NVIDIA/TensorRT-LLM, Apache License 2.0) on the trt-integrate branch of
+https://github.com/jet-ai-projects/TensorRT-Jet-QSParse, kept in sync with it by tools/sync_from_trtllm.py.
+
+Runtime dependencies are not included in this package; each is under its own license. In particular the optional
+CuTe decode kernels require nvidia-cutlass-dsl (NVIDIA Software License Agreement), and the optional FP8 prefill
+requires flashinfer-python (Apache License 2.0).

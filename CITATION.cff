@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper."
+title: "Jet-QSparse kernels"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/jet-ai-projects/Jet-QSparse"
+authors:
+  - name: "The Jet-QSparse authors"
+preferred-citation:
+  type: article
+  title: "Jet-QSparse: Accelerating Agentic LLM Inference with 4-Bit Sparse Attention"
+  authors:
+    - name: "The Jet-QSparse authors"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.01022"
+  url: "https://arxiv.org/abs/2611.01022"
+  year: 2026
