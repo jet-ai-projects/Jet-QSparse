@@ -10,7 +10,7 @@
 
 ## 💡 Introduction
 
-https://github.com/user-attachments/assets/ffc101a9-3b41-4cfb-80bd-cca09e4ab1ad
+https://github.com/user-attachments/assets/cfd29d0b-c78c-4f0f-a619-d00a64a427fe
 
 `jet-qsparse` provides Blackwell kernels for long-context decoding with block-sparse attention and an NVFP4 KV cache.
 For serving and reproducing the paper's speed and KV-pool measurements, use the
